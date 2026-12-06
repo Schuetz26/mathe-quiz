@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tippkarte: Satzbausteine zum Gesetz</title>
+<style>
+  :root { --accent: #1F5C99; --ink: #1f2430; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink); background: #f6f7f9;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .card {
+    width: 100%; max-width: 860px; background: #fff; border-radius: 18px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.08); padding: 32px 32px 40px;
+    border-top: 8px solid var(--accent);
+  }
+  .label { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 6px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  p.intro { margin: 0 0 28px; color: #555; font-size: 17px; }
+  .board {
+    display: flex; flex-wrap: wrap; justify-content: space-around; align-items: center;
+    gap: 34px 22px; padding: 18px 4px 8px;
+  }
+  .chip {
+    display: inline-block; padding: 14px 20px; border-radius: 10px;
+    font-size: 20px; font-weight: 600; line-height: 1.25; white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0,0,0,.10);
+    transition: transform .2s ease;
+  }
+  .chip:hover { transform: rotate(0deg) scale(1.05) !important; }
+  .c1 { background: #FFF3C4; transform: rotate(-6deg) translateY(6px); }
+  .c2 { background: #DCEBFA; transform: rotate(4deg) translateY(-10px); font-size: 22px; }
+  .c3 { background: #E3F5E1; transform: rotate(-3deg) translateY(14px); }
+  .c4 { background: #FDE2E1; transform: rotate(7deg) translateY(-4px); font-size: 23px; }
+  .c5 { background: #EDE4FA; transform: rotate(-8deg) translateY(-8px); }
+  .c6 { background: #FFE8CC; transform: rotate(3deg) translateY(10px); font-size: 21px; }
+  @media (max-width: 560px) {
+    .card { padding: 24px 18px 30px; }
+    h1 { font-size: 22px; }
+    .chip { font-size: 17px; white-space: normal; }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="label">Physik EF · Tippkarte</p>
+    <h1>Satzbausteine für euer Gesetz</h1>
+    <p class="intro">Diese Satzteile können euch bei der Formulierung helfen:</p>
+    <div class="board">
+      <span class="chip c1">Ein Körper bewegt sich …, solange …</span>
+      <span class="chip c2">Reibung</span>
+      <span class="chip c3">resultierende Kraft / Kräftesumme</span>
+      <span class="chip c4">ausgleichen</span>
+      <span class="chip c5">Wenn …, dann …</span>
+      <span class="chip c6">gleichförmige Bewegung</span>
+    </div>
+  </main>
+</body>
+</html>

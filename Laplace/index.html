@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfekarten – Laplace-Regel</title>
+<style>
+  :root {
+    --navy: #1F3A5F; --ink: #22303C; --muted: #6B7682; --line: #D9DEE4;
+    --card: #F7F8FA; --teal: #2A9D8F; --amber: #C77D0A; --coral: #E76F51;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #fff; color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 19px; line-height: 1.5;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 36px 22px 48px; }
+  .kopf { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px;
+          border-bottom: 2px solid var(--navy); padding-bottom: 6px; margin-bottom: 26px; }
+  h1 { color: var(--navy); font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+  .intro { color: var(--muted); margin: 0 0 28px; font-size: 17px; }
+
+  details {
+    background: var(--card); border-radius: 14px; margin: 0 0 18px;
+    border-left: 8px solid var(--farbe); overflow: hidden;
+  }
+  details:nth-of-type(1) { --farbe: var(--teal); }
+  details:nth-of-type(2) { --farbe: var(--amber); }
+  details:nth-of-type(3) { --farbe: var(--coral); }
+  summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px;
+    padding: 18px 20px; user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .nr {
+    flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--farbe);
+    color: #fff; font-weight: 700; font-size: 22px; display: grid; place-items: center;
+  }
+  .titel { flex: 1; }
+  .titel b { display: block; color: var(--navy); font-size: 20px; }
+  .titel span { color: var(--muted); font-size: 15px; }
+  .pfeil { flex: none; width: 14px; height: 14px; border-right: 3px solid var(--muted); border-bottom: 3px solid var(--muted);
+           transform: rotate(45deg); transition: transform .2s; margin-right: 6px; }
+  details[open] .pfeil { transform: rotate(225deg); }
+  details[open] .titel span { display: none; }
+  .inhalt { padding: 2px 24px 22px 80px; }
+  .inhalt p { margin: 0 0 12px; }
+  .inhalt ol { margin: 4px 0 14px; padding-left: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .inhalt ol li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; }
+  .inhalt ol li b { color: var(--farbe); margin-right: 6px; }
+  .tipp {
+    display: inline-block; background: #fff; border: 1px dashed var(--farbe); border-radius: 10px;
+    padding: 8px 14px; font-size: 17px;
+  }
+  .tipp b { color: var(--farbe); }
+  u { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  /* Bruch auf Karte 3 */
+  .formel { display: flex; align-items: center; gap: 14px; margin: 6px 0 16px; font-size: 20px; }
+  .bruch { display: inline-flex; flex-direction: column; align-items: center; text-align: center; }
+  .bruch .z { padding: 0 10px 6px; font-weight: 700; color: var(--farbe); font-size: 24px; }
+  .bruch .n { padding: 6px 10px 0; border-top: 2.5px solid var(--ink); }
+
+  /* Druckfassung: alle Karten offen, mit Schnittlinien */
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    body { font-size: 15.5px; }
+    main { max-width: none; padding: 0; }
+    h1 { font-size: 24px; }
+    .intro { margin-bottom: 26px; font-size: 14px; }
+    details { break-inside: avoid; margin: 0 0 26px; outline: 1.5px dashed #AEB6BF; outline-offset: 8px; }
+    .pfeil { display: none; }
+    summary { padding: 14px 18px 8px; }
+    .inhalt { padding: 0 22px 16px 78px; }
+    .formel { font-size: 17px; }
+    .bruch .z { font-size: 20px; }
+    .titel b { font-size: 18px; }
+    .titel span { display: none; }
+    .nr { width: 40px; height: 40px; font-size: 20px; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="kopf"><span>Mathematik 8c</span><span>Scü</span></div>
+  <h1>Hilfekarten: Laplace-Regel</h1>
+  <p class="intro">Öffnet die Karten nacheinander – und erst dann, wenn ihr wirklich nicht weiterkommt.</p>
+
+  <details>
+    <summary>
+      <span class="nr">1</span>
+      <span class="titel"><b>Wahrscheinlichkeit eines Ergebnisses</b><span>Antippen zum Aufklappen</span></span>
+      <span class="pfeil" aria-hidden="true"></span>
+    </summary>
+    <div class="inhalt">
+      <p>Wenn alle Ergebnisse gleich wahrscheinlich sind: Wie wahrscheinlich ist dann ein einzelnes Ergebnis bei insgesamt …</p>
+      <ol>
+        <li><b>a)</b>2 (z.&nbsp;B. Münze)</li>
+        <li><b>b)</b>6 (z.&nbsp;B. Würfel)</li>
+        <li><b>c)</b><i>n</i> (unbekannt)</li>
+      </ol>
+      <p>… möglichen Ergebnissen?</p>
+      <span class="tipp"><b>Tipp:</b> Schreibt die Wahrscheinlichkeit als Bruch!</span>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="nr">2</span>
+      <span class="titel"><b>Wahrscheinlichkeit eines Ereignisses</b><span>Antippen zum Aufklappen</span></span>
+      <span class="pfeil" aria-hidden="true"></span>
+    </summary>
+    <div class="inhalt">
+      <p>Ein Ereignis besteht aus mehreren Ergebnissen. Wenn diese Ergebnisse alle gleich wahrscheinlich sind: Wie wahrscheinlich ist dann das Ereignis?</p>
+      <span class="tipp"><b>Tipp:</b> Summenregel</span>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="nr">3</span>
+      <span class="titel"><b>Die finale Formel</b><span>Antippen zum Aufklappen</span></span>
+      <span class="pfeil" aria-hidden="true"></span>
+    </summary>
+    <div class="inhalt">
+      <p>Die gesuchte Formel für die Wahrscheinlichkeit eines Ereignisses ist ein Bruch. Im Nenner steht die Anzahl <u>aller insgesamt möglichen</u> Ergebnisse, im Zähler steht die Anzahl aller Ergebnisse, die …?</p>
+      <div class="formel">
+        <span>P(Ereignis)&nbsp;=</span>
+        <span class="bruch"><span class="z">?</span><span class="n">Anzahl aller möglichen Ergebnisse</span></span>
+      </div>
+      <span class="tipp"><b>Tipp:</b> Woraus besteht ein Ereignis? Welche Ergebnisse gehören z.&nbsp;B. beim Würfelwurf zum Ereignis „gerade Zahl gewürfelt“?</span>
+    </div>
+  </details>
+</main>
+</body>
+</html>
